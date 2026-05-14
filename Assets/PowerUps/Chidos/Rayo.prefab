@@ -100,6 +100,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 2
   shieldDuration: 5
+  pickupSound: {fileID: 8300000, guid: 64258b8c91ad9514faa5c105a24a9ad9, type: 3}
 --- !u!135 &-1353818843551275470
 SphereCollider:
   m_ObjectHideFlags: 0

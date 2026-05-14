@@ -105,5 +105,9 @@ public class UIManager : MonoBehaviour
         );
     }
 
+    public void ReturnToMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
 
 }

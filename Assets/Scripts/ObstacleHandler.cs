@@ -18,6 +18,8 @@ public class ObstacleHandler : MonoBehaviour
     private Animator animator;
     private PlayerStats stats;
 
+    public AudioClip deathSound;
+
     void Start()
     {
         playerController = GetComponent<PlayerController>();
@@ -76,6 +78,14 @@ public class ObstacleHandler : MonoBehaviour
         playerController.enabled = false;
 
         GetComponent<CharacterController>().enabled = false;
+
+        if (AudioManager.Instance.sfxEnabled && deathSound != null)
+        {
+            AudioSource.PlayClipAtPoint(
+                deathSound,
+                transform.position
+            );
+        }
 
         // Animación muerte
         animator.speed = 1f;

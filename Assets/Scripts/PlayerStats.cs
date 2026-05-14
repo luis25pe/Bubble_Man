@@ -3,6 +3,11 @@ using System.Collections;
 
 public class PlayerStats : MonoBehaviour
 {
+    [Header("Audio")]
+    public AudioClip coinSound;
+
+    private AudioSource audioSource;
+
     [Header("Vidas")]
     public int maxLives = 3;
     public int currentLives;
@@ -23,6 +28,13 @@ public class PlayerStats : MonoBehaviour
 
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
+
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+        }
+
         currentLives = maxLives;
 
         ui = FindObjectOfType<UIManager>();
@@ -33,6 +45,14 @@ public class PlayerStats : MonoBehaviour
     public void AddCoin()
     {
         coins++;
+
+        if (
+            AudioManager.Instance.sfxEnabled &&
+            coinSound != null
+        )
+        {
+            audioSource.PlayOneShot(coinSound);
+        }
 
         Debug.Log("🪙 Monedas: " + coins);
     }

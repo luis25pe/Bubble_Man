@@ -33,8 +33,23 @@ public class PlayerController : MonoBehaviour
     private Animator animator;
     private CharacterController controller;
 
+    public AudioClip jumpSound;
+
+    private AudioSource audioSource;
+    
+
     void Start()
     {
+
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+        }
+        else
+        {
+            Debug.LogWarning("⚠️ Ya hay un AudioSource en Player, se usará ese para reproducir el sonido de salto");
+        }
+
         if (GameManager.Instance != null)
         {
             forwardSpeed = GameManager.Instance.playerSpeed;
@@ -114,6 +129,21 @@ public class PlayerController : MonoBehaviour
                 isJumping = true;
                 animator.speed = 1f;
                 animator.Play(jumpAnim, 0, 0f);
+                if (AudioManager.Instance.sfxEnabled &&
+                audioSource != null &&
+                jumpSound != null
+                )
+                {
+                    audioSource.PlayOneShot(jumpSound);
+                }
+                else if (audioSource == null)
+                {
+                    Debug.LogWarning("⚠️ No hay AudioSource en Player para reproducir el sonido de salto");
+                }
+                else if (jumpSound == null)
+                {
+                    Debug.LogWarning("⚠️ No hay AudioClip asignado para el sonido de salto en Player");
+                }
             }
         }
     }

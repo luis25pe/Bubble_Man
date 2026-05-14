@@ -120,3 +120,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   shieldDuration: 5
+  pickupSound: {fileID: 8300000, guid: 64258b8c91ad9514faa5c105a24a9ad9, type: 3}

@@ -2,48 +2,97 @@ using UnityEngine;
 
 public class LevelVisuals : MonoBehaviour
 {
-    public Material level1Material;
-    public Material level2Material;
-    public Material level3Material;
+    [Header("Floor")]
+    public Material level1Floor;
+    public Material level2Floor;
+    public Material level3Floor;
 
-    private Renderer rend;
+    [Header("Walls")]
+    public Material level1Walls;
+    public Material level2Walls;
+    public Material level3Walls;
+
+    private Renderer floorRenderer;
+
+    private Renderer leftWallRenderer;
+
+    private Renderer rightWallRenderer;
 
     void Start()
     {
-        rend = GetComponentInChildren<Renderer>();
+        // Buscar objetos hijos
+        floorRenderer =
+            transform.Find("Floor")
+            .GetComponent<Renderer>();
 
-        if (rend == null)
-        {
-            Debug.LogError("❌ No Renderer encontrado");
-            return;
-        }
+        leftWallRenderer =
+            transform.Find("LeftWall")
+            .GetComponent<Renderer>();
 
-        // SI NO EXISTE GameManager
-        // no hacer nada
+        rightWallRenderer =
+            transform.Find("RightWall")
+            .GetComponent<Renderer>();
+
+        ApplyLevelMaterials();
+    }
+
+    void ApplyLevelMaterials()
+    {
         if (GameManager.Instance == null)
-        {
-            Debug.LogWarning("⚠ No hay GameManager");
             return;
-        }
 
         switch (GameManager.Instance.currentLevel)
         {
             case 1:
-                rend.material = level1Material;
+
+                SetMaterials(
+                    level1Floor,
+                    level1Walls
+                );
+
                 break;
 
             case 2:
-                rend.material = level2Material;
+
+                SetMaterials(
+                    level2Floor,
+                    level2Walls
+                );
+
                 break;
 
             case 3:
-                rend.material = level3Material;
+
+                SetMaterials(
+                    level3Floor,
+                    level3Walls
+                );
+
                 break;
         }
 
+        // Infinito usa nivel 3
         if (GameManager.Instance.infiniteMode)
         {
-            rend.material = level3Material;
+            SetMaterials(
+                level3Floor,
+                level3Walls
+            );
         }
+    }
+
+    void SetMaterials(
+        Material floorMat,
+        Material wallMat
+    )
+    {
+        if (floorRenderer != null)
+            floorRenderer.material = floorMat;
+
+        if (leftWallRenderer != null)
+            leftWallRenderer.material = wallMat;
+
+        if (rightWallRenderer != null)
+            rightWallRenderer.material = wallMat;
     }
 }
