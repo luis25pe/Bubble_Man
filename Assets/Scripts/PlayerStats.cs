@@ -19,9 +19,13 @@ public class PlayerStats : MonoBehaviour
 
     private PlayerController movement;
 
+    private UIManager ui;
+
     void Start()
     {
         currentLives = maxLives;
+
+        ui = FindObjectOfType<UIManager>();
 
         movement = GetComponent<PlayerController>();
     }
@@ -35,9 +39,12 @@ public class PlayerStats : MonoBehaviour
 
     public void AddLife()
     {
-        currentLives++;
+        if (currentLives < maxLives)
+        {
+            currentLives++;
 
-        Debug.Log("❤️ Vida extra: " + currentLives);
+            Debug.Log("❤️ Vida extra: " + currentLives);
+        }
     }
 
     public void TakeDamage()
@@ -59,11 +66,15 @@ public class PlayerStats : MonoBehaviour
     {
         isInvincible = true;
 
+        ui.ShowShield(true);
+
         Debug.Log("🛡 Invencible");
 
         yield return new WaitForSeconds(duration);
 
         isInvincible = false;
+
+        ui.ShowShield(false);
 
         Debug.Log("❌ Fin escudo");
     }
@@ -71,6 +82,8 @@ public class PlayerStats : MonoBehaviour
     public IEnumerator SpeedBoost()
     {
         isInvincible = true;
+
+        ui.ShowSpeed(true);
 
         float originalSpeed = movement.forwardSpeed;
 
@@ -83,6 +96,8 @@ public class PlayerStats : MonoBehaviour
         movement.forwardSpeed = originalSpeed;
 
         isInvincible = false;
+
+        ui.ShowSpeed(false);
 
         Debug.Log("⚡ Fin boost");
     }

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3841010575835206087}
   - component: {fileID: 6086335177079161840}
+  - component: {fileID: 3914422589750193505}
   m_Layer: 0
   m_Name: Tile_01
   m_TagString: Untagged
@@ -47,17 +48,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8ba205607ee64f4bb28ed00372a481e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  obstacles:
-  - {fileID: 941283803812723682, guid: 4ccecfc964863cf4eb2fd4d6ecdcec6c, type: 3}
-  - {fileID: 591501278627374616, guid: 3c507c055a3f9d14685cbc53e25f9700, type: 3}
-  - {fileID: 688782904645315982, guid: 8e9caef95aca1014387688f0e8c930fe, type: 3}
-  - {fileID: 1751425613709535177, guid: 8241c712991b3fd42932dc3e581f5485, type: 3}
-  - {fileID: 1259445140289689726, guid: c17946064eea106488760d1b03ea7791, type: 3}
-  - {fileID: 5433904686099777842, guid: ff5c9d7cb4823a0409d5b67e5c42c26a, type: 3}
-  obstaclesToSpawn: 3
+  obstaclePrefabs: []
+  powerUpPrefabs: []
   laneDistance: 3
+  obstacleHeight: 0.5
+  powerUpHeight: 1.2
   minZ: 5
   maxZ: 25
+  difficulty: 0
+  powerUpChance: 0.35
+  minPowerUpAttempts: 1
+  maxPowerUpAttempts: 3
+  minPowerUpZSpread: 4
+--- !u!114 &3914422589750193505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 599525820770238338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c63bbe029dae354e896389f96dea50c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  level1Mat: {fileID: 2100000, guid: 5dcfd78c4cf624d4c89579efed141d10, type: 2}
+  level2Mat: {fileID: 2100000, guid: 53273ad52849ece46870a57eef20a69f, type: 2}
+  level3Mat: {fileID: 2100000, guid: b43891a13f856014bacf55a9b4894b97, type: 2}
 --- !u!1 &2339436585107399054
 GameObject:
   m_ObjectHideFlags: 0

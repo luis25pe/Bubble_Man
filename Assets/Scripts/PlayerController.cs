@@ -4,7 +4,7 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement")]
-    public float forwardSpeed = 50f;
+    public float forwardSpeed = 10f;
     public float laneDistance = 3f;
     public float laneChangeSpeed = 10f;
 
@@ -35,6 +35,11 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
+        if (GameManager.Instance != null)
+        {
+            forwardSpeed = GameManager.Instance.playerSpeed;
+        }
+
         controller = GetComponent<CharacterController>();
         if (controller == null)
         {

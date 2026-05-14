@@ -32,11 +32,11 @@ public class PowerUp : MonoBehaviour
                 break;
 
             case PowerType.Shield:
-                StartCoroutine(stats.Shield(shieldDuration));
+                stats.StartCoroutine(stats.Shield(shieldDuration));
                 break;
 
             case PowerType.Speed:
-                StartCoroutine(stats.SpeedBoost());
+                stats.StartCoroutine(stats.SpeedBoost());
                 break;
         }
 
